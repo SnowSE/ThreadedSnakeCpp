@@ -12,12 +12,15 @@ void GameRunner::DrawBoard()
 	for (int x = -1; x < 20; x++) {
 		for (int y = -1; y < 20; y++) {
 			if (x == player.X && y == player.Y) {
+				SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 15);
 				std::cout << "O";
 			}
 			else if (x == -1 || x == 19 || y == -1 || y == 19) {
+				SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 13);
 				std::cout << "#";
 			}
 			else {
+				
 				std::cout << " ";
 			}
 		}
@@ -40,7 +43,7 @@ GameRunner::GameRunner()
 void GameRunner::Tick()
 {
 	
-
+	cout << playerDirection << endl;
 	DrawBoard();
 }
 
